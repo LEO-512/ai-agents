@@ -3,14 +3,30 @@ const $ = (id) => document.getElementById(id);
 
 const state = {
   connected: false,
-  sessionId: null,
   lastPrompt: '',
+  lastAnalysis: '',
 };
 
 const SAMPLES = {
   iqbal: {
     language: 'Urdu',
     text: 'خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے\nخدا بندے سے خود پوچھے، بتا تیری رضا کیا ہے',
+  },
+  ghalib: {
+    language: 'Urdu',
+    text: 'ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے ارمان لیکن پھر بھی کم نکلے',
+  },
+  rumi: {
+    language: 'Persian',
+    text: 'بشنو از نی چون حکایت می‌کند\nاز جدایی‌ها شکایت می‌کند',
+  },
+  kafka: {
+    language: 'German',
+    text: 'Ein Käfig ging einen Vogel suchen.',
+  },
+  dostoevsky: {
+    language: 'English',
+    text: '“I am a sick man… I am a spiteful man. I am an unattractive man.”\n— Fyodor Dostoevsky, Notes from Underground',
   },
   shakespeare: {
     language: 'English',
@@ -46,20 +62,22 @@ function isRTL(language) {
 function buildPrompt() {
   const poem = $('poem').value.trim();
   if (!poem) {
-    $('promptBox').textContent = 'Paste a poem first, then build your prompt.';
+    $('promptBox').textContent = 'Paste a text first, then build your prompt.';
     return '';
   }
   const wants = [];
-  if ($('optGloss').checked) wants.push('- Word-by-word meaning with transliteration');
-  if ($('optMeter').checked) wants.push('- Meter, form and literary devices');
+  if ($('optSummary')?.checked) wants.push('- Quick summary (plain language, 2-4 sentences)');
+  if ($('optGloss').checked) wants.push('- Word-by-word or phrase gloss with transliteration where relevant');
+  if ($('optMeter').checked) wants.push('- Literary devices, form/structure, meter or narrative voice as appropriate');
   if ($('optReligion').checked) wants.push('- Islamic connections ONLY if defensible: cite surah:ayah verified against the Quran.com API, and say plainly when there is no connection');
-  if ($('optDisagreement').checked) wants.push('- Other readings and scholarly disagreement, with 2-3 readings for ambiguous lines');
+  if ($('optLitReview')?.checked) wants.push('- Literature review & critical reception, with 2-5 verifiable recommended readings/sources');
+  if ($('optDisagreement').checked) wants.push('- Other readings and scholarly disagreement, with 2-3 readings for ambiguous lines/passages');
 
   const prompt = [
-    'Use the bayyan agent to analyse the poem below.',
+    'Use the bayyan agent to analyse the text below.',
     '',
     `Language: ${effectiveLanguage()}`,
-    'Poem:',
+    'Text:',
     '---',
     poem,
     '---',
@@ -67,7 +85,7 @@ function buildPrompt() {
     'Please include:',
     ...(wants.length ? wants : ['- The full standard structure']),
     '',
-    'Follow your full output structure. Keep (a) what the words say, (b) what the poet probably meant, and (c) what the Islamic tradition says strictly separate. Never present a poetic line as tafsir or a fatwa, and never invent a Quranic or hadith reference.',
+    'Follow your full output structure. Keep (a) what the words say, (b) what the author probably meant, and (c) what the Islamic tradition says strictly separate. Never present a literary line as tafsir or a fatwa, and never invent a Quranic, hadith, or scholarly reference.',
   ].join('\n');
 
   state.lastPrompt = prompt;
@@ -94,6 +112,16 @@ async function copyText(text, label) {
     }
     ta.remove();
   }
+}
+
+function downloadText(text, filename, type = 'text/plain;charset=utf-8') {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function renderCalligraphy() {
@@ -134,6 +162,7 @@ function fillLines(ctx, raw, maxWidth) {
 function themeColours(name) {
   if (name === 'emerald') return { a: '#0e4634', b: '#07291f', ink: '#f0d9a5', line: '#d9b46a' };
   if (name === 'night') return { a: '#111a2e', b: '#060b16', ink: '#dfe8ff', line: '#9fb4e8' };
+  if (name === 'rose') return { a: '#3a1824', b: '#1a0b12', ink: '#f7d7cf', line: '#d69a8d' };
   return { a: '#f7edd6', b: '#e8d4a9', ink: '#3b2a12', line: '#8b6a2f' };
 }
 
@@ -245,9 +274,18 @@ function inlineMarkdown(s) {
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
+function setResultsToolbar(visible, meta = '') {
+  const bar = $('resultsToolbar');
+  if (!bar) return;
+  bar.hidden = !visible;
+  const metaEl = $('resultsMeta');
+  if (metaEl) metaEl.textContent = meta;
+}
+
 function renderResults(text) {
   const container = $('results');
   container.innerHTML = '';
+  state.lastAnalysis = text || '';
   const sections = [];
   let current = null;
   for (const line of text.split('\n')) {
@@ -274,6 +312,8 @@ function renderResults(text) {
     details.append(summary, body);
     container.appendChild(details);
   }
+  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+  setResultsToolbar(Boolean(text.trim()), wordCount ? `${sections.length} sections · ~${wordCount} words` : '');
 }
 
 function assistantText(messages) {
@@ -294,7 +334,7 @@ async function analyze() {
     if (!state.connected) return;
   }
   const prompt = buildPrompt();
-  if (!prompt) { setStatus('Paste a poem before analyzing.', 'error'); return; }
+  if (!prompt) { setStatus('Paste a text before analyzing.', 'error'); return; }
 
   const wanted = $('agentName').value.trim() || 'bayyan';
   try {
@@ -306,7 +346,7 @@ async function analyze() {
     const sessionId = session.data?.id || session.id;
     if (!sessionId) throw new Error('OpenCode did not return a session id.');
 
-    setStatus('Bayyan is reading the poem and checking sources. This can take a minute…');
+    setStatus('Bayyan is reading the text and checking sources. This can take a minute…');
     await apiFetch(`/session/${encodeURIComponent(sessionId)}/prompt`, {
       method: 'POST',
       // This OpenCode version expects { prompt: { text } }, not a top-level text field.
@@ -331,7 +371,7 @@ async function analyze() {
         return;
       }
     }
-    setStatus('Timed out after 4 minutes. The partial result is shown above; try again with a shorter poem.', 'error');
+    setStatus('Timed out after 4 minutes. The partial result is shown above; try again with a shorter text.', 'error');
   } catch (error) {
     setStatus(`Analysis failed: ${error.message}`, 'error');
   }
@@ -347,12 +387,15 @@ $('clearPoem').addEventListener('click', () => {
   $('poem').value = '';
   $('promptBox').textContent = 'Your ready-to-paste OpenCode prompt appears here.';
   $('results').innerHTML = '';
+  state.lastAnalysis = '';
+  setResultsToolbar(false);
   renderCalligraphy();
 });
 
 document.querySelectorAll('[data-sample]').forEach((button) => {
   button.addEventListener('click', () => {
     const sample = SAMPLES[button.dataset.sample];
+    if (!sample) return;
     $('poem').value = sample.text;
     $('language').value = sample.language;
     renderCalligraphy();
@@ -362,10 +405,19 @@ document.querySelectorAll('[data-sample]').forEach((button) => {
 
 $('buildPrompt').addEventListener('click', () => buildPrompt());
 $('copyPrompt').addEventListener('click', () => copyText(state.lastPrompt || buildPrompt(), 'Prompt'));
-$('copyCalligraphy').addEventListener('click', () => copyText($('poem').value, 'Poem text'));
+$('copyCalligraphy').addEventListener('click', () => copyText($('poem').value, 'Text'));
 $('downloadPng').addEventListener('click', downloadPNG);
 $('connectBtn').addEventListener('click', connect);
 $('analyzeBtn').addEventListener('click', analyze);
+$('copyAnalysis')?.addEventListener('click', () => {
+  if (!state.lastAnalysis) { setStatus('No analysis to copy yet.', 'error'); return; }
+  copyText(state.lastAnalysis, 'Analysis');
+});
+$('downloadAnalysis')?.addEventListener('click', () => {
+  if (!state.lastAnalysis) { setStatus('No analysis to download yet.', 'error'); return; }
+  downloadText(state.lastAnalysis, 'bayyan-analysis.md', 'text/markdown;charset=utf-8');
+  setStatus('Analysis downloaded as Markdown.', 'ok');
+});
 
 document.querySelectorAll('.copy-code').forEach((button) => {
   button.addEventListener('click', () => copyText($(button.dataset.target).innerText, 'Command'));

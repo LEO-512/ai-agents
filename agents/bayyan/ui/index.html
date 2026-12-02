@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bayyan — a beautiful workspace for rigorous Urdu, Persian and English poetry analysis with an OpenCode agent.">
-  <title>Bayyan · Poetry, understood</title>
+  <meta name="description" content="Bayyan — a beautiful workspace for rigorous poetry and literary analysis with an OpenCode agent.">
+  <title>Bayyan · Poetry &amp; literature, understood</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
       </a>
       <nav aria-label="Main">
         <a href="#workspace">Workspace</a>
+        <a href="#library">Library</a>
         <a href="#method">Method</a>
         <a href="#install">Install</a>
         <a class="nav-cta" href="https://github.com/LEO-512/ai-agents/tree/main/agents/bayyan" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -28,21 +29,22 @@
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
-          <span class="eyebrow">OpenCode agent · Urdu · Persian · English</span>
-          <h1>Poetry, <em>understood.</em></h1>
+          <span class="eyebrow">OpenCode agent · Poetry · World literature</span>
+          <h1>Poetry &amp; literature, <em>understood.</em></h1>
           <p class="lede">
-            Bayyan (بیان — “clear exposition”) takes a verse apart with care: the words,
-            the poet’s likely meaning, the tradition’s teaching — kept separate, sourced,
-            and never confused. Paste a poem, call it in Nastaliq, and send it to the agent.
+            Bayyan (بیان — “clear exposition”) reads a text with care: the words, the author’s
+            likely meaning, and the tradition’s teaching — kept separate, sourced, and never
+            confused. From Iqbal and Ghalib to Kafka and Dostoevsky, bring a verse or passage
+            and get a rigorous, humane reading.
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#workspace">Open the workspace ↓</a>
-            <a class="btn ghost" href="#install">Install in a minute</a>
+            <a class="btn ghost" href="#library">Browse voices</a>
           </div>
           <ul class="hero-facts">
-            <li><strong>11</strong><span>labelled sections</span></li>
+            <li><strong>13</strong><span>labelled sections</span></li>
             <li><strong>3</strong><span>separate registers</span></li>
-            <li><strong>0</strong><span>required API keys</span></li>
+            <li><strong>∞</strong><span>voices to explore</span></li>
           </ul>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -55,24 +57,28 @@
         <div class="section-head">
           <div>
             <span class="kicker">The workspace</span>
-            <h2>From verse to understanding</h2>
+            <h2>From text to understanding</h2>
           </div>
-          <p>Paste a poem below. Everything runs in your browser until you choose “Analyze live”.</p>
+          <p>Paste a poem, aphorism, or passage. Everything runs in your browser until you choose “Analyze live”.</p>
         </div>
 
         <div class="grid-two">
           <div class="card">
             <div class="card-head">
               <span class="step">01</span>
-              <h3>Your poem</h3>
+              <h3>Your text</h3>
             </div>
             <label class="field-label" for="poem">Original text</label>
-            <textarea id="poem" rows="8" spellcheck="false" placeholder="Paste a couplet, a ghazal, or a whole poem here…"></textarea>
+            <textarea id="poem" rows="8" spellcheck="false" placeholder="Paste a couplet, ghazal, poem, aphorism, or literary passage here…"></textarea>
 
-            <div class="samples" aria-label="Example poems">
+            <div class="samples" aria-label="Example texts">
               <span class="samples-label">Try:</span>
-              <button class="chip" data-sample="iqbal">Iqbal · Khudi</button>
-              <button class="chip" data-sample="shakespeare">Shakespeare · Sonnet 18</button>
+              <button class="chip" data-sample="iqbal">Iqbal</button>
+              <button class="chip" data-sample="ghalib">Ghalib</button>
+              <button class="chip" data-sample="rumi">Rumi</button>
+              <button class="chip" data-sample="kafka">Kafka</button>
+              <button class="chip" data-sample="dostoevsky">Dostoevsky</button>
+              <button class="chip" data-sample="shakespeare">Shakespeare</button>
             </div>
 
             <div class="row">
@@ -83,6 +89,9 @@
                   <option value="Urdu">Urdu</option>
                   <option value="Persian">Persian</option>
                   <option value="English">English</option>
+                  <option value="German">German</option>
+                  <option value="Russian">Russian</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
               <button class="btn quiet" id="clearPoem">Clear</button>
@@ -90,9 +99,11 @@
 
             <fieldset class="options">
               <legend>What should Bayyan include?</legend>
-              <label><input type="checkbox" id="optGloss" checked> Word-by-word glossary</label>
-              <label><input type="checkbox" id="optMeter" checked> Meter &amp; literary devices</label>
+              <label><input type="checkbox" id="optSummary" checked> Quick summary</label>
+              <label><input type="checkbox" id="optGloss" checked> Word-by-word / phrase gloss</label>
+              <label><input type="checkbox" id="optMeter" checked> Literary devices &amp; form</label>
               <label><input type="checkbox" id="optReligion" checked> Islamic connections (verified only)</label>
+              <label><input type="checkbox" id="optLitReview" checked> Literature review &amp; further reading</label>
               <label><input type="checkbox" id="optDisagreement" checked> Scholarly disagreement</label>
             </fieldset>
 
@@ -108,7 +119,7 @@
               <span class="step">02</span>
               <h3>Calligraphy studio</h3>
             </div>
-            <p class="card-note">Urdu and Persian render live in Nastaliq; English uses an engraved serif. Download the result as a PNG.</p>
+            <p class="card-note">Urdu and Persian render live in Nastaliq; other scripts use an elegant serif. Download the result as a PNG.</p>
 
             <div class="calligraphy-toolbar">
               <div class="field">
@@ -121,6 +132,7 @@
                   <option value="ivory">Ivory &amp; gold</option>
                   <option value="emerald">Emerald &amp; gold</option>
                   <option value="night">Midnight &amp; silver</option>
+                  <option value="rose">Rose &amp; dusk</option>
                 </select>
               </div>
               <div class="field">
@@ -161,7 +173,7 @@
           <div class="row live-row">
             <div class="field grow">
               <label class="field-label" for="apiBase">API base</label>
-              <input id="apiBase" type="text" value="/api" spellcheck="false" placeholder="/api or http://localhost:4096">
+              <input id="apiBase" type="text" value="/api" spellcheck="false" placeholder="/api or http://127.0.0.1:4096">
             </div>
             <div class="field grow">
               <label class="field-label" for="agentName">Agent id</label>
@@ -171,7 +183,34 @@
             <button class="btn primary" id="analyzeBtn" disabled>Analyze with Bayyan</button>
           </div>
           <div id="status" class="status" aria-live="polite">Prompt-only mode. Build a prompt above, or connect to a local OpenCode server.</div>
+          <div class="results-toolbar" id="resultsToolbar" hidden>
+            <span class="results-meta" id="resultsMeta"></span>
+            <div class="button-row">
+              <button class="btn quiet" id="copyAnalysis">Copy analysis</button>
+              <button class="btn quiet" id="downloadAnalysis">Download .md</button>
+            </div>
+          </div>
           <div id="results" class="results"></div>
+        </div>
+      </section>
+
+      <section id="library" class="section">
+        <div class="section-head">
+          <div>
+            <span class="kicker">The library</span>
+            <h2>Voices Bayyan knows well</h2>
+          </div>
+          <p>A starting point — not a limit. Bring any poem or literary passage and Bayyan will meet it with care.</p>
+        </div>
+        <div class="library-grid">
+          <article class="library-card"><div class="library-era">Urdu · 1877–1938</div><h3>Muhammad Iqbal</h3><p>Khudi, Shikwa/Jawab-e-Shikwa, spiritual and political selfhood; read with historical and theological nuance.</p></article>
+          <article class="library-card"><div class="library-era">Urdu/Persian · 1797–1869</div><h3>Mirza Ghalib</h3><p>Ghazal ambiguity, wit, metaphysical longing, and the dense play of meaning in the classical sher.</p></article>
+          <article class="library-card"><div class="library-era">Persian · 1207–1273</div><h3>Rumi</h3><p>Masnavi symbolism, love, annihilation, and spiritual transformation — read poetically, not reduced to slogans.</p></article>
+          <article class="library-card"><div class="library-era">Persian · c.1315–1390</div><h3>Hafez</h3><p>The ghazal’s layered irony, rind voice, wine imagery, and the tension between literal and mystical readings.</p></article>
+          <article class="library-card"><div class="library-era">Urdu · 1911–1984</div><h3>Faiz Ahmed Faiz</h3><p>Romantic and revolutionary lyricism, political witness, and the classical ghazal turned toward history.</p></article>
+          <article class="library-card"><div class="library-era">English · 1564–1616</div><h3>Shakespeare</h3><p>Sonnets and dramatic verse: form, metaphor, voice, ambiguity, and historical reception.</p></article>
+          <article class="library-card"><div class="library-era">German/Czech · 1883–1924</div><h3>Franz Kafka</h3><p>Aphorisms, parables, and modernist alienation — read as literature, with attention to translation and scholarly debate.</p></article>
+          <article class="library-card"><div class="library-era">Russian · 1821–1881</div><h3>Fyodor Dostoevsky</h3><p>Polyphonic prose, moral crisis, faith, doubt, and character voice — never collapsed into a single authorial sermon.</p></article>
         </div>
       </section>
 
@@ -181,18 +220,18 @@
             <span class="kicker">The method</span>
             <h2>Three things, never blurred</h2>
           </div>
-          <p>A verse is literature, not a fatwa and not tafsir. Bayyan keeps these registers apart on purpose.</p>
+          <p>A text is literature first. Bayyan keeps interpretation, evidence, and tradition in their proper places.</p>
         </div>
         <div class="method-grid">
           <article class="method-card">
             <span class="method-num">a</span>
             <h3>What the words say</h3>
-            <p>The literal sense: text, transliteration, glossary, grammar and imagery.</p>
+            <p>The literal sense: text, transliteration, glossary, grammar, imagery, and form.</p>
           </article>
           <article class="method-card">
             <span class="method-num">b</span>
-            <h3>What the poet meant</h3>
-            <p>The literary reading — marked probable, with alternatives where the line is ambiguous.</p>
+            <h3>What the author meant</h3>
+            <p>The literary reading — marked probable, with alternatives where the text is ambiguous.</p>
           </article>
           <article class="method-card">
             <span class="method-num">c</span>

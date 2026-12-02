@@ -2,8 +2,15 @@
 
 A dependency-free web UI for the Bayyan agent. Two modes:
 
-1. **Prompt-only (default).** Paste a poem, choose options, and get a ready-to-paste OpenCode prompt. The calligraphy studio renders Urdu/Persian in Nastaliq and exports a PNG. No server, no keys, no internet needed beyond the web fonts.
-2. **Live analysis (optional).** A tiny Node bridge serves the page and proxies OpenCode's API so the browser can run the agent.
+1. **Prompt-only (default).** Paste a poem or passage, choose what to include, and get a ready-to-paste OpenCode prompt. The calligraphy studio renders Urdu/Persian in Nastaliq (other scripts in an elegant serif) and exports a PNG. No server, no keys, no internet needed beyond the web fonts.
+2. **Live analysis (optional).** A tiny Node bridge serves the page and proxies OpenCode's API so the browser can run the agent and render its structured answer, then copy or download it as Markdown.
+
+Also included:
+
+- **Multi-author samples** — Iqbal, Ghalib, Rumi, Kafka, Dostoevsky and Shakespeare, with more voices described in the on-page library.
+- **Richer prompt builder** — quick summary, gloss, literary devices, verified Islamic connections, literature review and scholarly disagreement.
+- **Analysis tools** — section-by-section results, copy-analysis and download-as-Markdown buttons.
+- **Calligraphy themes** — ivory & gold, emerald & gold, midnight & silver, rose & dusk.
 
 ## Run it
 
