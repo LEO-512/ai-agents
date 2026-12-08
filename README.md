@@ -1,4 +1,4 @@
-# AI Agents
+# AI Agents Mimions
 
 A small, opinionated collection of AI tooling: prompt-based coding agents for **OpenCode** and **Claude Code**, plus a runnable automation that writes a daily AI news report.
 
@@ -10,11 +10,11 @@ Each subagent lives in its own folder with a README, an OpenCode definition and 
 
 | Agent | What it does | Can edit files? |
 |---|---|---|
-| [code-reviewer](agents/code-reviewer/) | Finds correctness, security and data-integrity defects in a change and reports them in severity order | No — read-only |
-| [docs-writer](agents/docs-writer/) | Writes READMEs and setup guides that match the actual code, and flags claims it could not verify | Yes |
-| [test-writer](agents/test-writer/) | Writes tests for existing behaviour, runs them, and reports the real result | Yes |
-| [data-analyst](agents/data-analyst/) | Inspects a dataset, checks for leakage, and builds an honest baseline model | Yes |
-| [bayyan](agents/bayyan/) | Close reading of world poetry and literature (Iqbal, Ghalib, Rumi, Shakespeare, Kafka, Dostoevsky and more): summary, gloss, translation, literary notes, literature review, verified citations and scholarly context. Ships with a web workspace | No — analysis only |
+| [Mimion_Scout code-reviewer](agents/code-reviewer/) | Finds correctness, security and data-integrity defects in a change and reports them in severity order | No — read-only |
+| [Mimion Fixer docs-writer](agents/docs-writer/) | Writes READMEs and setup guides that match the actual code, and flags claims it could not verify | Yes |
+| [Mimion Scribe test-writer](agents/test-writer/) | Writes tests for existing behaviour, runs them, and reports the real result | Yes |
+| [MIMION Poko data-analyst](agents/data-analyst/) | Inspects a dataset, checks for leakage, and builds an honest baseline model | Yes |
+| [Mimion Iqbal - bayyan](agents/bayyan/) | Close reading of world poetry and literature (Iqbal, Ghalib, Rumi, Shakespeare, Kafka, Dostoevsky and more): summary, gloss, translation, literary notes, literature review, verified citations and scholarly context. Ships with a web workspace | No — analysis only |
 
 ### Automation
 
